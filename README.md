@@ -1,4 +1,4 @@
-# 3GPP-Echo
+# <img src="frontend/static/favicon.svg" width="32" height="32" alt=""> 3GPP-Echo
 
 **Ask the 3GPP specs. Get the clause, not a guess.**
 
