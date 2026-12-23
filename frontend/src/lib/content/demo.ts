@@ -33,13 +33,12 @@ export interface FlowStepConfig {
 const list = (xs: string[] | undefined, n = 3) => (xs ?? []).slice(0, n).map((x) => `“${x}”`).join(', ');
 
 export const demo = {
-	eyebrow: 'Try it',
 	title: 'Ask the specs',
 	intro: 'Ask anything about the three specs. The Live route panel shows the path your question takes through the pipeline, step by step.',
 
 	chat: {
 		title: '3GPP Echo',
-		greeting: 'What would you like to know about the specs?',
+		greeting: 'Start with an example, or type your own question',
 		newChat: 'New chat',
 		disclaimer: 'Answers come only from TS 23.501, 24.501 and 24.301. Check the cited clauses.'
 	},
@@ -52,7 +51,7 @@ export const demo = {
 	] satisfies Example[],
 
 	composer: {
-		placeholder: 'Ask about 5G architecture, 5G NAS or 4G NAS…',
+		placeholder: 'Ask about the 5G or 4G specs…',
 		send: 'Send',
 		maxChars: 500
 	},

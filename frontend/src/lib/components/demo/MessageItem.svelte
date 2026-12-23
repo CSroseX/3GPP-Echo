@@ -1,5 +1,6 @@
 <!-- One exchange: the visitor's bubble on the right, the answer on the left. -->
 <script lang="ts">
+	import Mark from '#lib/components/ui/Mark.svelte';
 	import { demo } from '#lib/content/demo';
 	import { formatMs, totalMs } from '#lib/flow';
 	import type { Message } from '#lib/stores/chat.svelte';
@@ -21,7 +22,7 @@
 	<p class="question">{msg.question}</p>
 
 	<div class="answer">
-		<span class="avatar" aria-hidden="true"></span>
+		<Mark size={28} />
 		<div
 			class="body"
 			role="button"
@@ -63,13 +64,39 @@
 		flex-direction: column;
 		gap: var(--space-4);
 	}
+	/* The question slides in from the side it was typed on; the answer fades up in reading order. */
+	@media (prefers-reduced-motion: no-preference) {
+		.question {
+			animation: arrive 450ms var(--ease) backwards;
+			--x: 24px;
+		}
+		.answer,
+		.meta,
+		.text,
+		.sources {
+			animation: arrive 500ms var(--ease) backwards;
+			--y: 12px;
+		}
+		.text {
+			animation-delay: 90ms;
+		}
+		.sources {
+			animation-delay: 200ms;
+		}
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			translate: var(--x, 0) var(--y, 0);
+		}
+	}
 	.question {
 		align-self: flex-end;
 		max-width: 75%;
 		background: var(--surface-2);
 		color: var(--text);
 		padding: var(--space-3) var(--space-4);
-		border-radius: 20px;
+		border-radius: var(--radius);
 		font-size: var(--text-sm);
 		line-height: 1.55;
 	}
@@ -77,14 +104,6 @@
 		display: flex;
 		gap: var(--space-3);
 		align-items: flex-start;
-	}
-	.avatar {
-		flex: none;
-		width: 28px;
-		height: 28px;
-		border-radius: 8px;
-		background: linear-gradient(135deg, var(--accent), #a57bff);
-		margin-top: 2px;
 	}
 	.body {
 		flex: 1;
@@ -108,7 +127,7 @@
 	.chip {
 		font-size: var(--text-xs);
 		padding: 1px 8px;
-		border-radius: 999px;
+		border-radius: var(--radius-xs);
 		background: var(--surface-2);
 		color: var(--text-muted);
 	}
@@ -127,9 +146,7 @@
 	}
 	.sources-title {
 		font-size: var(--text-xs);
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-weight: 500;
 		color: var(--text-muted);
 		margin-bottom: var(--space-2);
 	}
@@ -157,7 +174,7 @@
 		height: 6px;
 		border-radius: 50%;
 		background: var(--text-muted);
-		animation: bounce 1s infinite ease-in-out;
+		animation: wait 1s infinite ease-in-out;
 	}
 	.dots i:nth-child(2) {
 		animation-delay: 0.15s;
@@ -169,15 +186,13 @@
 		color: var(--stop);
 		padding-top: 4px;
 	}
-	@keyframes bounce {
+	@keyframes wait {
 		0%,
 		80%,
 		100% {
-			transform: translateY(0);
 			opacity: 0.4;
 		}
 		40% {
-			transform: translateY(-4px);
 			opacity: 1;
 		}
 	}

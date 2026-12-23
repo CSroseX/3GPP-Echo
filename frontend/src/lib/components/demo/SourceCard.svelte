@@ -1,5 +1,6 @@
 <!-- One cited passage: spec, clause and an expandable excerpt. -->
 <script lang="ts">
+	import { slide } from 'svelte/transition';
 	import type { Source } from '#lib/api/types';
 
 	let { source }: { source: Source } = $props();
@@ -11,10 +12,10 @@
 		<span class="ref mono">TS {source.spec_id} §{source.clause_id}</span>
 		<span class="title">{source.clause_title ?? ''}</span>
 		{#if source.chunk_type === 'table'}<span class="kind">table</span>{/if}
-		<span class="chev" class:open aria-hidden="true">›</span>
+		<svg class="chev" class:open viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
 	</button>
 	{#if open}
-		<pre class="excerpt">{source.excerpt}{source.excerpt.length >= 600 ? '…' : ''}</pre>
+		<pre class="excerpt" transition:slide={{ duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280 }}>{source.excerpt}{source.excerpt.length >= 600 ? '…' : ''}</pre>
 	{/if}
 </li>
 
@@ -36,9 +37,13 @@
 		text-align: left;
 		cursor: pointer;
 		color: var(--text);
+		transition: background-color var(--dur) var(--ease);
 	}
 	.head:hover {
-		background: var(--bg);
+		background: var(--surface-2);
+	}
+	.head:hover .chev:not(.open) {
+		translate: 4px 0;
 	}
 	.ref {
 		color: var(--accent);
@@ -55,15 +60,22 @@
 		white-space: nowrap;
 	}
 	.kind {
-		font-size: 0.7rem;
-		padding: 0 6px;
+		font-size: 0.75rem;
+		padding: 0 var(--space-1);
 		border-radius: 4px;
 		background: var(--bg-alt);
 		color: var(--text-muted);
 	}
 	.chev {
-		color: var(--text-faint);
-		transition: transform var(--dur) var(--ease);
+		flex: none;
+		width: 16px;
+		height: 16px;
+		fill: none;
+		stroke: var(--text-faint);
+		stroke-width: 1.5;
+		transition:
+			transform 250ms var(--ease),
+			translate 250ms var(--ease);
 	}
 	.chev.open {
 		transform: rotate(90deg);
@@ -74,7 +86,7 @@
 		border-top: 1px solid var(--border);
 		background: var(--bg);
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: var(--text-xs);
 		line-height: 1.55;
 		white-space: pre-wrap;
 		word-break: break-word;

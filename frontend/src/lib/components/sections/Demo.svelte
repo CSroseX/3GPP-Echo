@@ -5,7 +5,9 @@
 	import FlowPanel from '#lib/components/demo/FlowPanel.svelte';
 	import MessageItem from '#lib/components/demo/MessageItem.svelte';
 	import ChatHeader from '#lib/components/demo/ChatHeader.svelte';
+	import SheetField from '#lib/components/ui/SheetField.svelte';
 	import Suggestions from '#lib/components/demo/Suggestions.svelte';
+	import { reveal } from '#lib/motion';
 	import { demo } from '#lib/content/demo';
 	import { chat } from '#lib/stores/chat.svelte';
 	import { server } from '#lib/stores/backend.svelte';
@@ -36,9 +38,12 @@
 	});
 </script>
 
-<Section id="demo" eyebrow={demo.eyebrow} title={demo.title} intro={demo.intro} tone="dark" wide>
+<Section id="demo" title={demo.title} intro={demo.intro} tone="dark">
+	{#snippet backdrop()}
+		<div class="night"><SheetField tone="night" /></div>
+	{/snippet}
 	<div class="layout">
-		<div class="window">
+		<div class="window" use:reveal>
 			<ChatHeader />
 
 			<details class="drawer" bind:open={drawerOpen}>
@@ -67,13 +72,20 @@
 			</div>
 		</div>
 
-		<div class="side">
+		<div class="side" use:reveal={{ step: 2 }}>
 			<FlowPanel msg={chat.selected} />
 		</div>
 	</div>
 </Section>
 
 <style>
+	.night {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: -1;
+		height: clamp(34rem, 62vw, 64rem);
+		mask-image: linear-gradient(#000 72%, transparent);
+	}
 	.layout {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 340px;
@@ -88,7 +100,6 @@
 		background: var(--surface);
 		border: 1px solid var(--border);
 		border-radius: var(--radius-lg);
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 		overflow: hidden;
 	}
 	.log {
@@ -116,6 +127,12 @@
 	.drawer {
 		display: none;
 	}
+	@media (max-width: 820px) {
+		.night {
+			top: 9rem;
+			height: 144.4vw;
+		}
+	}
 	@media (max-width: 900px) {
 		.layout {
 			grid-template-columns: 1fr;
@@ -132,7 +149,7 @@
 		}
 		.drawer summary {
 			cursor: pointer;
-			font-weight: 600;
+			font-weight: 500;
 			font-size: var(--text-sm);
 			margin-bottom: var(--space-2);
 		}

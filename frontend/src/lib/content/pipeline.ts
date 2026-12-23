@@ -145,7 +145,7 @@ const nodes: MapNode[] = [
 		title: 'Clause index', sub: 'every valid clause id, for prefix filters'
 	},
 	{
-		id: 'note-ingest', kind: 'note', x: 50, y: 215, w: 180, h: 130,
+		id: 'note-ingest', kind: 'note', x: 50, y: 258, w: 180, h: 44,
 		title: 'Edge cases',
 		lines: ['Lists in groups → expanded', 'Clause 4.2.5a → recognised', 'Bit rows “8 7 6…” → text', 'Tables → one passage']
 	},
@@ -167,7 +167,7 @@ const nodes: MapNode[] = [
 		}
 	},
 	{
-		id: 'note-edge', kind: 'note', x: 50, y: 850, w: 190, h: 150,
+		id: 'note-edge', kind: 'note', x: 50, y: 850, w: 190, h: 44,
 		title: 'At the edge',
 		lines: ['Out of credit → “budget used up”', 'Cold start ~20 s → woken on page load', 'Over 500 chars → rejected', 'Provider error → clear message']
 	},
@@ -208,7 +208,7 @@ const nodes: MapNode[] = [
 	},
 	{ id: 'd-mixed', kind: 'decision', x: 1000, y: 650, w: 110, h: 90, title: '4G + 5G terms?' },
 	{
-		id: 'split', kind: 'step', tone: 'query', x: 1150, y: 645, w: 210, h: 110,
+		id: 'split', kind: 'step', tone: 'query', x: 1150, y: 640, w: 210, h: 110,
 		title: '4G/5G split', sub: '4G part pinned to TS 24.301 + 5G part · answer told to explain the mismatch',
 		detail: {
 			what: 'Spots questions that mix 4G and 5G terms (say, MME with UDM) and searches each generation separately.',
@@ -288,8 +288,8 @@ const nodes: MapNode[] = [
 
 	// ── Observability ────────────────────────────────────────────
 	{ id: 'obs-log', kind: 'mini', x: 300, y: 1222, w: 260, h: 40, title: 'structlog', sub: 'JSON lines per node' },
-	{ id: 'obs-trace', kind: 'mini', x: 580, y: 1222, w: 380, h: 40, title: 'Langfuse', sub: 'one span per node, one trace per question' },
-	{ id: 'obs-run', kind: 'mini', x: 980, y: 1222, w: 400, h: 40, title: 'RunRecorder', sub: 'latency · tokens · cost per node, per eval run' }
+	{ id: 'obs-trace', kind: 'mini', x: 580, y: 1222, w: 430, h: 40, title: 'Langfuse', sub: 'one span per node, one trace per question' },
+	{ id: 'obs-run', kind: 'mini', x: 1030, y: 1222, w: 500, h: 40, title: 'RunRecorder', sub: 'latency · tokens · cost per node, per eval run' }
 ];
 
 const edges: MapEdge[] = [
@@ -345,7 +345,6 @@ const edges: MapEdge[] = [
 ];
 
 export const pipeline = {
-	eyebrow: 'How it works',
 	title: 'The whole system, end to end',
 	intro:
 		'Ingestion builds the index once; every question then runs the serving lane. Hover to trace a path, click a box for what it does, why it exists and a measured number.',

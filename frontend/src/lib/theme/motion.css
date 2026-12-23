@@ -1,0 +1,100 @@
+/*
+ * Shared motion: reveals (src/lib/motion.ts), buttons and text links.
+ * One curve, short distances. Change --reveal-* to retune the whole site.
+ */
+:root {
+	--reveal-time: 700ms;
+	--reveal-travel: 20px;
+	--reveal-step: 75ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-reveal] {
+		transition:
+			opacity var(--reveal-time) var(--ease),
+			translate var(--reveal-time) var(--ease),
+			scale var(--reveal-time) var(--ease);
+	}
+	[data-reveal='in'] {
+		transition-delay: calc(var(--step, 0) * var(--reveal-step));
+	}
+	[data-reveal='out'],
+	[data-reveal='above'] {
+		opacity: 0;
+		transition-duration: 350ms;
+	}
+	[data-reveal='out'] {
+		translate: 0 var(--reveal-travel);
+	}
+	[data-reveal='above'] {
+		translate: 0 calc(var(--reveal-travel) * -0.6);
+	}
+	[data-from='left']:not([data-reveal='in']) {
+		translate: -48px 0;
+	}
+	[data-from='right']:not([data-reveal='in']) {
+		translate: 48px 0;
+	}
+	[data-from='pop']:not([data-reveal='in']) {
+		translate: none;
+		scale: 0.4;
+	}
+}
+@media print {
+	[data-reveal] {
+		opacity: 1 !important;
+		translate: none !important;
+	}
+}
+
+/* Buttons: a sheet of colour slides up from the lower edge; a press sinks. Set --fill and --fill-text. */
+.fx-btn {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	transition:
+		color 250ms var(--ease),
+		border-color 250ms var(--ease),
+		scale 180ms var(--ease);
+}
+.fx-btn::before {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	z-index: -1;
+	background: var(--fill, var(--accent));
+	translate: 0 102%;
+	transition: translate 420ms var(--ease);
+}
+@media (hover: hover) {
+	.fx-btn:hover:not(:disabled) {
+		color: var(--fill-text, #fff);
+	}
+	.fx-btn:hover:not(:disabled)::before {
+		translate: none;
+	}
+}
+.fx-btn:focus-visible:not(:disabled) {
+	color: var(--fill-text, #fff);
+}
+.fx-btn:focus-visible:not(:disabled)::before {
+	translate: none;
+}
+.fx-btn:active:not(:disabled) {
+	scale: 0.96;
+}
+
+/* Text links: the line draws itself. */
+.fx-link {
+	text-decoration: none;
+	padding-bottom: 2px;
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+	transition:
+		background-size 350ms var(--ease),
+		color var(--dur) var(--ease);
+}
+.fx-link:hover,
+.fx-link:focus-visible {
+	text-decoration: none;
+	background-size: 100% 1.5px;
+}

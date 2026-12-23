@@ -14,7 +14,6 @@ export interface Criterion {
 }
 
 export const evals = {
-	eyebrow: 'Evals',
 	title: 'Measured, not claimed',
 	intro:
 		'Every change was measured against a fixed set of questions with known answers, in two full runs.',

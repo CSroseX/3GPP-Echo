@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Mark from '#lib/components/ui/Mark.svelte';
 	import { nav, site } from '#lib/config/site';
 
 	let scrolled = $state(false);
@@ -10,10 +11,10 @@
 <nav class:scrolled>
 	<div class="inner">
 		<a class="brand" href="#top" onclick={() => (open = false)}>
-			<span class="logo" aria-hidden="true"></span>
+			<Mark />
 			{site.name}
 		</a>
-		<button class="menu" aria-label="Menu" aria-expanded={open} onclick={() => (open = !open)}>
+		<button class="menu" class:open aria-label="Menu" aria-expanded={open} onclick={() => (open = !open)}>
 			<span></span><span></span><span></span>
 		</button>
 		<ul class:open>
@@ -23,36 +24,35 @@
 						href={link.href}
 						target={link.external ? '_blank' : undefined}
 						rel={link.external ? 'noopener' : undefined}
-						class:cta={link.href === '#demo'}
+						class={link.href === '#demo' ? 'cta fx-btn' : 'fx-link'}
 						onclick={() => (open = false)}
 					>
-						{link.label}{#if link.external}<span aria-hidden="true"> ↗</span>{/if}
+						{link.label}
 					</a>
 				</li>
 			{/each}
 		</ul>
 	</div>
+	<span class="progress" aria-hidden="true"></span>
 </nav>
 
 <style>
 	nav {
-		position: sticky;
-		top: 0;
+		position: fixed;
+		inset: 0 0 auto;
 		z-index: 50;
 		height: var(--nav-height);
-		background: color-mix(in srgb, var(--bg) 85%, transparent);
-		backdrop-filter: blur(10px);
-		border-bottom: 1px solid transparent;
-		transition: border-color var(--dur) var(--ease);
+		padding: 0 var(--gutter);
+		transition: background-color var(--dur) var(--ease);
 	}
 	nav.scrolled {
-		border-bottom-color: var(--border);
+		background: var(--bg);
+		box-shadow: 0 1px 0 var(--border);
 	}
 	.inner {
 		max-width: var(--content-width);
 		height: 100%;
 		margin: 0 auto;
-		padding: 0 var(--gutter);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -61,16 +61,12 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-2);
-		font-weight: 700;
+		font-family: var(--font-display);
+		font-size: 1.375rem;
+		letter-spacing: -0.02em;
+		font-weight: 600;
 		color: var(--text);
 		text-decoration: none;
-	}
-	.logo {
-		width: 22px;
-		height: 22px;
-		border-radius: 6px;
-		background: var(--accent);
-		box-shadow: inset 0 -6px 0 rgba(255, 255, 255, 0.25);
 	}
 	ul {
 		display: flex;
@@ -81,22 +77,43 @@
 		align-items: center;
 	}
 	ul a {
-		color: var(--text-muted);
+		color: var(--text);
 		font-weight: 500;
-		font-size: var(--text-sm);
+		font-size: 1rem;
 	}
 	ul a:hover {
-		color: var(--text);
+		color: var(--accent);
 		text-decoration: none;
 	}
 	ul a.cta {
-		color: var(--accent-text);
-		background: var(--accent);
-		padding: var(--space-2) var(--space-4);
-		border-radius: 999px;
+		display: block;
+		color: #fff;
+		background: var(--text);
+		padding: 10px 18px;
+		border-radius: var(--radius);
 	}
 	ul a.cta:hover {
-		background: var(--accent-hover);
+		color: #fff;
+	}
+	/* How far down the page the reader is. */
+	.progress {
+		position: absolute;
+		inset: auto 0 0;
+		height: 3px;
+		background: var(--accent);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+	}
+	@supports (animation-timeline: scroll()) {
+		.progress {
+			animation: progress linear both;
+			animation-timeline: scroll(root);
+		}
+	}
+	@keyframes progress {
+		to {
+			transform: scaleX(1);
+		}
 	}
 	.menu {
 		display: none;
@@ -111,13 +128,31 @@
 		height: 2px;
 		margin: 4px 0;
 		background: var(--text);
+		transition:
+			transform 300ms var(--ease),
+			opacity 200ms var(--ease);
+	}
+	.menu.open span:nth-child(1) {
+		transform: translateY(6px) rotate(45deg);
+	}
+	.menu.open span:nth-child(2) {
+		opacity: 0;
+	}
+	.menu.open span:nth-child(3) {
+		transform: translateY(-6px) rotate(-45deg);
 	}
 	@media (max-width: 640px) {
 		.menu {
 			display: block;
 		}
 		ul {
-			display: none;
+			visibility: hidden;
+			opacity: 0;
+			translate: 0 -10px;
+			transition:
+				opacity 250ms var(--ease),
+				translate 250ms var(--ease),
+				visibility 250ms;
 			position: absolute;
 			top: var(--nav-height);
 			left: 0;
@@ -130,7 +165,9 @@
 			padding: var(--space-2) var(--gutter) var(--space-4);
 		}
 		ul.open {
-			display: flex;
+			visibility: visible;
+			opacity: 1;
+			translate: none;
 		}
 		ul a {
 			display: block;

@@ -18,18 +18,18 @@
 	.badge {
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
-		padding: 2px 10px;
-		border-radius: 999px;
+		gap: var(--space-2);
+		padding: 2px 8px;
+		border-radius: var(--radius-xs);
 		background: var(--soft);
 		color: var(--c);
 		font-size: var(--text-xs);
-		font-weight: 600;
+		font-weight: 500;
 		cursor: help;
 	}
 	.dot {
-		width: 7px;
-		height: 7px;
+		width: 8px;
+		height: 8px;
 		border-radius: 50%;
 		background: var(--c);
 	}

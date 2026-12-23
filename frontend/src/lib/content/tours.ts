@@ -72,7 +72,7 @@ export const tours: Tour[] = [
 			},
 			{
 				target: 'pipeline-detail',
-				title: 'Click any box with an i',
+				title: 'Click any box',
 				text: 'The panel shows what it does, why it exists and a measured number. Hover any box to trace its arrows.',
 				side: 'top'
 			}

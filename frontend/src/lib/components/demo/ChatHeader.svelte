@@ -1,5 +1,6 @@
 <!-- Top bar of the chat window: name, server state, budget, new chat. -->
 <script lang="ts">
+	import Mark from '#lib/components/ui/Mark.svelte';
 	import { demo } from '#lib/content/demo';
 	import { chat } from '#lib/stores/chat.svelte';
 	import { server } from '#lib/stores/backend.svelte';
@@ -11,7 +12,7 @@
 
 <header class="bar">
 	<div class="who">
-		<span class="avatar" aria-hidden="true"></span>
+		<Mark size={32} />
 		<div>
 			<p class="name">{demo.chat.title}</p>
 			<p class="status {server.status}">
@@ -33,7 +34,7 @@
 				<span class="budget mono">{demo.quota.budget(server.budgetUsd)}</span>
 			{/if}
 		{/if}
-		<button class="new" onclick={() => chat.clear()} disabled={chat.busy || chat.messages.length === 0}>
+		<button class="new fx-btn" onclick={() => chat.clear()} disabled={chat.busy || chat.messages.length === 0}>
 			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
 			{demo.chat.newChat}
 		</button>
@@ -55,27 +56,21 @@
 		align-items: center;
 		gap: var(--space-3);
 	}
-	.avatar {
-		width: 34px;
-		height: 34px;
-		border-radius: 10px;
-		background: linear-gradient(135deg, var(--accent), #a57bff);
-		flex: none;
-	}
 	.name {
-		font-weight: 600;
+		font-weight: 500;
 		font-size: var(--text-sm);
 	}
 	.status {
 		display: flex;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 		font-size: var(--text-xs);
 		color: var(--text-muted);
 	}
 	.dot {
-		width: 7px;
-		height: 7px;
+		flex: none;
+		width: 8px;
+		height: 8px;
 		border-radius: 50%;
 		background: var(--warn);
 		animation: blink 1.2s ease-in-out infinite;
@@ -99,44 +94,45 @@
 	}
 	.quota {
 		font-size: var(--text-xs);
-		font-weight: 600;
-		padding: 3px 10px;
-		border-radius: 999px;
-		background: var(--accent-soft);
-		color: var(--accent);
+		color: var(--text);
 	}
 	.quota.out {
-		background: var(--stop-soft);
 		color: var(--stop);
 	}
 	.budget.out {
 		color: var(--stop);
-		font-weight: 600;
+		font-weight: 500;
 	}
 	.new {
+		white-space: nowrap;
 		display: inline-flex;
 		align-items: center;
-		gap: 6px;
+		gap: 8px;
 		background: transparent;
 		color: var(--text);
 		border: 1px solid var(--border-strong);
-		border-radius: 999px;
-		padding: 5px 12px;
+		border-radius: var(--radius-sm);
+		--fill: var(--accent);
+		--fill-text: var(--accent-text);
+		padding: 4px 12px;
 		font-size: var(--text-xs);
 		cursor: pointer;
 	}
-	.new:hover:not(:disabled) {
-		border-color: var(--accent);
+	.new:hover:not(:disabled) svg {
+		rotate: 90deg;
 	}
 	.new:disabled {
-		opacity: 0.4;
-		cursor: default;
+		opacity: 0.7;
+		color: var(--text-muted);
+		border-color: var(--border);
+		cursor: not-allowed;
 	}
 	.new svg {
-		width: 14px;
-		height: 14px;
+		transition: rotate 350ms var(--ease);
+		width: 16px;
+		height: 16px;
 		stroke: currentColor;
-		stroke-width: 2;
+		stroke-width: 1.5;
 		fill: none;
 	}
 	.link {
@@ -153,6 +149,14 @@
 		}
 	}
 	@media (max-width: 560px) {
+		.bar {
+			flex-wrap: wrap;
+			padding: var(--space-3) var(--space-4);
+		}
+		.right {
+			width: 100%;
+			justify-content: space-between;
+		}
 		.budget {
 			display: none;
 		}

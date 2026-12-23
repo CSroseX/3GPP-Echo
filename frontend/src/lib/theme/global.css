@@ -1,9 +1,24 @@
 @import './tokens.css';
+@import './motion.css';
+
+/* Familjen Grotesk, SIL Open Font License: see static/fonts/OFL.txt. */
+@font-face {
+	font-family: 'Familjen Grotesk';
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
+	src: url('/fonts/familjen-grotesk.woff2') format('woff2');
+}
 
 *,
 *::before,
 *::after {
 	box-sizing: border-box;
+}
+
+html,
+body {
+	overflow-x: clip;
 }
 
 html {
@@ -27,12 +42,27 @@ h3,
 h4 {
 	line-height: var(--leading-tight);
 	margin: 0;
-	font-weight: 700;
-	letter-spacing: -0.01em;
+	font-family: var(--font-display);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	min-width: 0;
+	overflow-wrap: break-word;
+	text-wrap: balance;
 }
 
 p {
 	margin: 0;
+	text-wrap: pretty;
+}
+
+strong,
+th {
+	font-weight: 500;
+}
+
+::selection {
+	background: var(--mark);
+	color: var(--mark-ink);
 }
 
 a {
@@ -82,7 +112,7 @@ button {
 }
 .driver-popover.echo-tour .driver-popover-title {
 	font-size: var(--text-base);
-	font-weight: 700;
+	font-weight: 500;
 }
 .driver-popover.echo-tour .driver-popover-description {
 	font-size: var(--text-sm);
@@ -97,9 +127,9 @@ button {
 	font-family: var(--font-sans);
 	font-size: var(--text-xs);
 	text-shadow: none;
-	border-radius: 999px;
-	padding: 4px 12px;
-	border: 1px solid var(--border-strong);
+	border-radius: var(--radius-sm);
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--text-faint);
 	background: var(--surface);
 	color: var(--text);
 }
@@ -107,4 +137,9 @@ button {
 	background: var(--accent);
 	border-color: var(--accent);
 	color: var(--accent-text);
+}
+
+.driver-popover.echo-tour button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
 }

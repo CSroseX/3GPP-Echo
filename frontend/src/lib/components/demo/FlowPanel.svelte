@@ -140,8 +140,8 @@
 		display: grid;
 		place-items: center;
 		font-size: 0.75rem;
-		font-weight: 700;
-		color: #fff;
+		font-weight: 600;
+		color: var(--accent-text);
 		transition:
 			background var(--dur) var(--ease),
 			border-color var(--dur) var(--ease);
@@ -159,7 +159,7 @@
 		border-color: var(--stop);
 	}
 	.title {
-		font-weight: 600;
+		font-weight: 500;
 		font-size: var(--text-sm);
 		line-height: 24px;
 	}
@@ -180,13 +180,10 @@
 		font-size: var(--text-xs);
 		color: var(--text-faint);
 	}
+	/* Runs only while this step is working. */
 	@keyframes pulse {
-		0%,
-		100% {
-			box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
-		}
 		50% {
-			box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent);
+			opacity: 0.4;
 		}
 	}
 	@keyframes appear {

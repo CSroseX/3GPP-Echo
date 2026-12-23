@@ -1,4 +1,4 @@
-<!-- Empty-chat state: a greeting and suggestion cards, ChatGPT style. -->
+<!-- Empty-chat state: a greeting and suggestion cards. -->
 <script lang="ts">
 	import { demo, exampleQuestion } from '#lib/content/demo';
 
@@ -6,11 +6,10 @@
 </script>
 
 <div class="empty">
-	<span class="mark" aria-hidden="true"></span>
 	<h3>{demo.chat.greeting}</h3>
 	<div class="grid" data-tour="demo-examples">
-		{#each demo.examples as ex (ex.lead)}
-			<button class="card" {disabled} onclick={() => onpick(exampleQuestion(ex))}>
+		{#each demo.examples as ex, i (ex.lead)}
+			<button class="card fx-btn" style="--i: {i}" {disabled} onclick={() => onpick(exampleQuestion(ex))}>
 				<span class="lead">{ex.lead}</span>
 				<span class="rest">{ex.rest}</span>
 			</button>
@@ -23,54 +22,54 @@
 		margin: auto 0;
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		text-align: center;
 		gap: var(--space-5);
 	}
-	.mark {
-		width: 48px;
-		height: 48px;
-		border-radius: 14px;
-		background: linear-gradient(135deg, var(--accent), #a57bff);
-		box-shadow: 0 8px 30px rgba(123, 150, 255, 0.35);
-	}
 	h3 {
-		font-size: var(--text-xl);
-		font-weight: 600;
+		font-size: var(--text-lg);
+		font-weight: 500;
 	}
 	.grid {
 		width: 100%;
-		max-width: 720px;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--space-3);
-		margin-top: var(--space-4);
 	}
 	.card {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 2px;
+		gap: 4px;
 		text-align: left;
 		padding: var(--space-3) var(--space-4);
 		background: transparent;
-		border: 1px solid var(--border-strong);
-		border-radius: var(--radius-lg);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
 		color: var(--text);
 		cursor: pointer;
-		transition:
-			background var(--dur) var(--ease),
-			border-color var(--dur) var(--ease);
+		--fill: var(--surface-2);
+		--fill-text: var(--text);
 	}
 	.card:hover:not(:disabled) {
-		background: var(--surface-2);
+		border-color: var(--accent);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.card,
+		h3 {
+			animation: arrive 500ms var(--ease) calc(var(--i, 0) * 70ms) backwards;
+		}
+	}
+	@keyframes arrive {
+		from {
+			opacity: 0;
+			translate: 0 12px;
+		}
 	}
 	.card:disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
 	}
 	.lead {
-		font-weight: 600;
+		font-weight: 500;
 		font-size: var(--text-sm);
 	}
 	.rest {
