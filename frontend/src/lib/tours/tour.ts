@@ -3,7 +3,7 @@
  * once per browser; elements are found by their `data-tour` attribute.
  */
 
-import { driver, type DriveStep } from 'driver.js';
+import { driver, type Driver, type DriveStep } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import { tours, tourSettings, type Tour } from '#lib/content/tours';
 
@@ -25,7 +25,8 @@ function markSeen(id: string) {
 	}
 }
 
-let running = false;
+/** The latest tour. Ask it whether it is open: `onDestroyed` is skipped when a popup is closed while still opening. */
+let current: Driver | null = null;
 
 /** The first visible element with this data-tour value (some exist twice, e.g. desktop and phone layouts). */
 function visibleTarget(target: string): Element | null {
@@ -36,7 +37,7 @@ function visibleTarget(target: string): Element | null {
 /** Start a tour now (if not seen). If another tour is open, try again shortly. */
 export function runTour(tour: Tour, force = false) {
 	if (!force && seen(tour.id)) return;
-	if (running) {
+	if (current?.isActive()) {
 		setTimeout(() => runTour(tour, force), 1500);
 		return;
 	}
@@ -49,9 +50,8 @@ export function runTour(tour: Tour, force = false) {
 		}));
 	if (!steps.length) return;
 
-	running = true;
 	markSeen(tour.id);
-	const d = driver({
+	current = driver({
 		steps,
 		showProgress: steps.length > 1,
 		progressText: '{{current}} of {{total}}',
@@ -60,12 +60,9 @@ export function runTour(tour: Tour, force = false) {
 		doneBtnText: tourSettings.doneLabel,
 		popoverClass: 'echo-tour',
 		smoothScroll: true,
-		allowClose: true,
-		onDestroyed: () => {
-			running = false;
-		}
+		allowClose: true
 	});
-	d.drive();
+	current.drive();
 }
 
 /** Start the tour for a trigger after the configured delay. */
