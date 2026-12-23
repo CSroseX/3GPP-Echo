@@ -89,7 +89,7 @@ The component tree above was an early sketch; the decisions below replace it.
 
 All Decided (owner, 2026-11-11). Built in `frontend/` (see "Frontend build" below).
 
-- **Purpose:** the frontend pitches the product, not just a chat box. **Audience:** telecom engineers first; the engineering underneath should impress hiring managers.
+- **Purpose:** the frontend pitches the product, not just a chat box. **Audience:** telecom engineers first, then software engineers interested in how it is built.
 - **Look:** light theme; Inter for text, JetBrains Mono for 3GPP identifiers; one accent colour.
 - **Page:** one page, four sections: 1 Pitch → 2 Pipeline → 3 Evals → 4 Demo.
   1. **Pitch:** headline, the problem (shared vocabulary, e.g. GUTI ≠ 5G-GUTI), who it is for, 4 strong number tiles worded exactly as measured ("0 made-up answers on 11 questions the specs don't cover", never "never hallucinates").
