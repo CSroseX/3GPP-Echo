@@ -1,1 +1,512 @@
-{}
+{
+	"What is the role of the AMF in the 5G system architecture?": {
+		"events": [
+			{
+				"at": 4,
+				"event": {
+					"type": "start"
+				}
+			},
+			{
+				"at": 18,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_lookup",
+						"ms": 42,
+						"facts": {
+							"hit": null
+						}
+					}
+				}
+			},
+			{
+				"at": 5387,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "triage",
+						"ms": 5367,
+						"facts": {
+							"decision": "in_domain",
+							"tier": "lexical",
+							"matched": [
+								"AMF",
+								"5G",
+								"5G system"
+							],
+							"mixed_generation": false
+						}
+					}
+				}
+			},
+			{
+				"at": 9890,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "retrieve",
+						"ms": 4500,
+						"facts": {
+							"count": 5,
+							"specs": {
+								"23.501": 5
+							},
+							"clauses": [
+								"23.501 §4.2.2",
+								"23.501 §6.2.1",
+								"23.501 §6.2.1",
+								"23.501 §5.6.2",
+								"23.501 §4.1"
+							]
+						}
+					}
+				}
+			},
+			{
+				"at": 11781,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "generate",
+						"ms": 1897,
+						"facts": {
+							"status": "answered",
+							"unsupported_identifiers": []
+						}
+					}
+				}
+			},
+			{
+				"at": 11802,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_store",
+						"ms": 20,
+						"facts": {}
+					}
+				}
+			},
+			{
+				"at": 11803,
+				"event": {
+					"type": "done",
+					"data": {
+						"answer": "The AMF is the Access and Mobility Management Function that terminates the RAN CP interface (N2) and the NAS interface (N1), providing NAS ciphering, integrity protection, and mobility management. It manages registration, connection, reachability, lawful intercept, and authentication/authorization for UEs, and transports SM, SMS, and location-service messages between the UE and the corresponding network functions. The AMF selects the appropriate SMF per clause 6.3.2, retrieves subscription data from the UDM, and may provide UE-AMBR and dynamic serving-network UE-AMBR to the SMF. It also supports non-3GPP access via N3IWF/TNGF, manages separate security contexts, and forwards user-location information for charging and regulatory purposes.",
+						"status": "answered",
+						"cached": false,
+						"sources": [
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "4.2.2",
+								"clause_title": "Network Functions and entities",
+								"chunk_type": null,
+								"excerpt": "The 5G System architecture consists of the following network functions (NF):\n\n-Authentication Server Function (AUSF).\n\n-Access and Mobility Management Function (AMF).\n\n-Data Network (DN), e.g. operator services, Internet access or 3rd party services.\n\n-Unstructured Data Storage Function (UDSF).\n\n-Network Exposure Function (NEF).\n\n-Network Repository Function (NRF).\n\n-Network Slice Admission Control Function (NSACF).\n\n-Network Slice-specific and SNPN Authentication and Authorization Function (NSSAAF).\n\n-Network Slice Selection Function (NSSF).\n\n-Policy Control Function (PCF).\n\n-Session Manageme"
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "6.2.1",
+								"clause_title": "AMF",
+								"chunk_type": null,
+								"excerpt": "The Access and Mobility Management function (AMF) includes the following functionality. Some or all of the AMF functionalities may be supported in a single instance of an AMF:\n\n-Termination of RAN CP interface (N2).\n\n-Termination of NAS (N1), NAS ciphering and integrity protection.\n\n-Registration management.\n\n-Connection management.\n\n-Reachability management.\n\n-Mobility Management.\n\n-Lawful intercept (for AMF events and interface to LI System).\n\n-Provide transport for SM messages between UE and SMF.\n\n-Transparent proxy for routing SM messages.\n\n-Access Authentication.\n\n-Access Authorization.\n\n"
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "6.2.1",
+								"clause_title": "AMF",
+								"chunk_type": null,
+								"excerpt": "In addition to the functionalities of the AMF described above, the AMF may include the following functionality to support non-3GPP access networks:\n\n-Support of N2 interface with N3IWF/TNGF. Over this interface, some information (e.g. 3GPP Cell Identification) and procedures (e.g. Handover related) defined over 3GPP access may not apply, and non-3GPP access specific information may be applied that do not apply to 3GPP accesses.\n\n-Support of NAS signalling with a UE over N3IWF/TNGF. Some procedures supported by NAS signalling over 3GPP access may be not applicable to untrusted non-3GPP (e.g. Pa"
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "5.6.2",
+								"clause_title": "Interaction between AMF and SMF",
+								"chunk_type": null,
+								"excerpt": "The AMF is responsible of selecting the SMF per procedures described in clause 6.3.2. For this purpose, it gets subscription data from the UDM that are defined in that clause. Furthermore, it retrieves the subscribed UE-AMBR from the UDM, and optionally dynamic serving network UE-AMBR from PCF based on operator local policy, and sends to the (R)AN as defined in clause 5.7.2\n\nAMF-SMF interactions to support LADN are defined in clause 5.6.5.\n\nIn order to support charging and to fulfil regulatory requirement (in order to provide NPLI (Network Provided Location Information) as defined in TS 23.228"
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "4.1",
+								"clause_title": "General concepts",
+								"chunk_type": null,
+								"excerpt": "The 5G System architecture is defined to support data connectivity and services enabling deployments to use techniques such as e.g. Network Function Virtualization and Software Defined Networking. The 5G System architecture shall leverage service-based interactions between Control Plane (CP) Network Functions where identified. Some key principles and concept are to:\n\n-Separate the User Plane (UP) functions from the Control Plane (CP) functions, allowing independent scalability, evolution and flexible deployments e.g. centralized location or distributed (remote) location.\n\n-Modularize the funct"
+							}
+						],
+						"questions_left": null
+					}
+				}
+			}
+		]
+	},
+	"When an MME receives an Attach Request, does it communicate with the UDM?": {
+		"events": [
+			{
+				"at": 1,
+				"event": {
+					"type": "start"
+				}
+			},
+			{
+				"at": 10,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_lookup",
+						"ms": 10,
+						"facts": {
+							"hit": null
+						}
+					}
+				}
+			},
+			{
+				"at": 11,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "triage",
+						"ms": 5,
+						"facts": {
+							"decision": "in_domain",
+							"tier": "lexical",
+							"matched": [
+								"MME",
+								"UDM",
+								"attach request"
+							],
+							"mixed_generation": true,
+							"terms_4g": [
+								"MME",
+								"attach request"
+							],
+							"terms_5g": [
+								"UDM"
+							]
+						}
+					}
+				}
+			},
+			{
+				"at": 6045,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "retrieve",
+						"ms": 6033,
+						"facts": {
+							"count": 5,
+							"specs": {
+								"24.301": 3,
+								"23.501": 2
+							},
+							"clauses": [
+								"24.301 §7.5.2",
+								"23.501 §6.2.7",
+								"24.301 §5.5.1.2.4",
+								"23.501 §6.2.11",
+								"24.301 §4.4.4.3"
+							]
+						}
+					}
+				}
+			},
+			{
+				"at": 6995,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "generate",
+						"ms": 952,
+						"facts": {
+							"status": "partial",
+							"unsupported_identifiers": []
+						}
+					}
+				}
+			},
+			{
+				"at": 6996,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_store",
+						"ms": 1,
+						"facts": {}
+					}
+				}
+			},
+			{
+				"at": 6996,
+				"event": {
+					"type": "done",
+					"data": {
+						"answer": "The MME is a 4G (EPS) entity and does not communicate with the UDM.  \nIn 5G, the AMF (not the MME) performs the attach-like registration and may query the UDM for subscriber data.  \nThus, an MME receiving an Attach Request does not involve the UDM.",
+						"status": "partial",
+						"cached": false,
+						"sources": [
+							{
+								"spec_id": "24.301",
+								"version": null,
+								"clause_id": "7.5.2",
+								"clause_title": "EPS mobility management",
+								"chunk_type": null,
+								"excerpt": "No exceptional cases are described for mobility management messages.\n\nNo semantical or syntactical diagnosis other than presence and length shall be performed on the ESM message container information element in the ATTACH REQUEST, ATTACH ACCEPT, ATTACH COMPLETE and CONTROL PLANE SERVICE REQUEST messages."
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "6.2.7",
+								"clause_title": "UDM",
+								"chunk_type": null,
+								"excerpt": "The Unified Data Management (UDM) includes support for the following functionality:\n\n-Generation of 3GPP AKA Authentication Credentials.\n\n-User Identification Handling (e.g. storage and management of SUPI for each subscriber in the 5G system).\n\n-Support of de-concealment of privacy-protected subscription identifier (SUCI).\n\n-Access authorization based on subscription data (e.g. roaming restrictions).\n\n-UE's Serving NF Registration Management (e.g. storing serving AMF for UE, storing serving SMF for UE's PDU Session).\n\n-Support to service/session continuity e.g. by keeping SMF/DNN assignment of"
+							},
+							{
+								"spec_id": "24.301",
+								"version": null,
+								"clause_id": "5.5.1.2.4",
+								"clause_title": "Attach accepted by the network",
+								"chunk_type": null,
+								"excerpt": "If the MME received the list of TAIs from the satellite E-UTRAN as described in 3GPP TS 23.401 [10], and determines that any but not all TAIs in the received list of TAIs is forbidden for roaming or for regional provision of service as per operator's choice, the MME shall include the TAI(s) in:\n\nthe Forbidden TAI(s) for the list of \"Forbidden tracking areas for roaming\" IE;\n\nthe Forbidden TAI(s) for the list of \"Forbidden tracking areas for regional provision of service\" IE; or\n\nboth;\n\nin the ATTACH ACCEPT message.\n\nNOTE 8:  \"Forbidden tracking areas for roaming\" corresponds to cause values #1"
+							},
+							{
+								"spec_id": "23.501",
+								"version": null,
+								"clause_id": "6.2.11",
+								"clause_title": "UDR",
+								"chunk_type": null,
+								"excerpt": "The Unified Data Repository (UDR) supports the following functionality:\n\n-Storage and retrieval of subscription data by the UDM.\n\n-Storage and retrieval of policy data by the PCF.\n\n-Storage and retrieval of structured data for exposure.\n\n-Application data (including Packet Flow Descriptions (PFDs) for application detection, AF request information for multiple UEs, 5G-VN group information for 5G-VN management).\n\n-Storage and retrieval of NF Group ID corresponding to subscriber identifier (e.g. IMPI, IMPU, SUPI).\n\nThe Unified Data Repository is located in the same PLMN as the NF service consumer"
+							},
+							{
+								"spec_id": "24.301",
+								"version": null,
+								"clause_id": "4.4.4.3",
+								"clause_title": "Integrity checking of NAS signalling messages in the MME",
+								"chunk_type": null,
+								"excerpt": "Except the messages listed below, no NAS signalling messages shall be processed by the receiving EMM entity in the MME or forwarded to the ESM entity, unless the secure exchange of NAS messages has been established for the NAS signalling connection:\n\n-EMM messages:\n\n-ATTACH REQUEST;\n\n-IDENTITY RESPONSE (if requested identification parameter is IMSI);\n\n-AUTHENTICATION RESPONSE;\n\n-AUTHENTICATION FAILURE;\n\n-SECURITY MODE REJECT;\n\n-DETACH REQUEST;\n\n-DETACH ACCEPT;\n\n-TRACKING AREA UPDATE REQUEST.\n\nNOTE 1:  The TRACKING AREA UPDATE REQUEST message is sent by the UE without integrity protection, if t"
+							}
+						],
+						"questions_left": null
+					}
+				}
+			}
+		]
+	},
+	"Who won the World Cup in 2022?": {
+		"events": [
+			{
+				"at": 0,
+				"event": {
+					"type": "start"
+				}
+			},
+			{
+				"at": 2,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_lookup",
+						"ms": 5,
+						"facts": {
+							"hit": null
+						}
+					}
+				}
+			},
+			{
+				"at": 53,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "triage",
+						"ms": 51,
+						"facts": {
+							"decision": "out_of_domain",
+							"tier": "centroid",
+							"matched": [],
+							"mixed_generation": false
+						}
+					}
+				}
+			},
+			{
+				"at": 53,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "refuse",
+						"ms": 1,
+						"facts": {
+							"status": "out_of_domain"
+						}
+					}
+				}
+			},
+			{
+				"at": 54,
+				"event": {
+					"type": "done",
+					"data": {
+						"answer": "This question is out of scope: I can only answer questions about the 3GPP specifications TS 23.501 (5G system architecture), TS 24.501 (5G NAS) and TS 24.301 (EPS NAS).",
+						"status": "out_of_domain",
+						"cached": false,
+						"sources": [],
+						"questions_left": null
+					}
+				}
+			}
+		]
+	},
+	"Per TS 24.501 clause 5.5.1.2.2, how does the UE initiate initial registration?": {
+		"events": [
+			{
+				"at": 1,
+				"event": {
+					"type": "start"
+				}
+			},
+			{
+				"at": 7,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_lookup",
+						"ms": 5,
+						"facts": {
+							"hit": null
+						}
+					}
+				}
+			},
+			{
+				"at": 8,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "triage",
+						"ms": 2,
+						"facts": {
+							"decision": "in_domain",
+							"tier": "lexical",
+							"matched": [
+								"24.501",
+								"5.5.1.2.2",
+								"TS",
+								"UE",
+								"initial registration"
+							],
+							"mixed_generation": false
+						}
+					}
+				}
+			},
+			{
+				"at": 3044,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "retrieve",
+						"ms": 3035,
+						"facts": {
+							"count": 5,
+							"specs": {
+								"24.501": 5
+							},
+							"clauses": [
+								"24.501 §5.5.1.2.2",
+								"24.501 §5.5.1.2.2",
+								"24.501 §5.5.1.2.2",
+								"24.501 §5.5.1.2.2",
+								"24.501 §5.5.1.2.2"
+							]
+						}
+					}
+				}
+			},
+			{
+				"at": 4140,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "generate",
+						"ms": 1100,
+						"facts": {
+							"status": "answered",
+							"unsupported_identifiers": []
+						}
+					}
+				}
+			},
+			{
+				"at": 4162,
+				"event": {
+					"type": "node",
+					"data": {
+						"node": "cache_store",
+						"ms": 22,
+						"facts": {}
+					}
+				}
+			},
+			{
+				"at": 4163,
+				"event": {
+					"type": "done",
+					"data": {
+						"answer": "The UE initiates initial registration by sending a REGISTRATION REQUEST message to the AMF, starting timer T3510. If timer T3502 is running, the UE stops it; if timer T3511 is running, the UE stops it.",
+						"status": "answered",
+						"cached": false,
+						"sources": [
+							{
+								"spec_id": "24.501",
+								"version": null,
+								"clause_id": "5.5.1.2.2",
+								"clause_title": "Initial registration initiation",
+								"chunk_type": null,
+								"excerpt": "The UE in state 5GMM-DEREGISTERED shall initiate the registration procedure for initial registration by sending a REGISTRATION REQUEST message to the AMF,\n\nwhen the UE performs initial registration for 5GS services;\n\nwhen the UE performs initial registration for emergency services;\n\nwhen the UE performs initial registration for SMS over NAS;\n\nwhen the UE moves from GERAN to NG-RAN coverage or the UE moves from a UTRAN to NG-RAN coverage and the following applies:\n\nthe UE initiated a GPRS attach or routing area updating procedure while in A/Gb mode or Iu mode; or\n\nthe UE has performed 5G-SRVCC "
+							},
+							{
+								"spec_id": "24.501",
+								"version": null,
+								"clause_id": "5.5.1.2.2",
+								"clause_title": "Initial registration initiation",
+								"chunk_type": null,
+								"excerpt": "the UE can only initiate an initial registration for emergency services over non-3GPP access if it cannot register for emergency services over 3GPP access.\n\nThe UE initiates the registration procedure for initial registration by sending a REGISTRATION REQUEST message to the AMF, starting timer T3510. If timer T3502 is currently running, the UE shall stop timer T3502. If timer T3511 is currently running, the UE shall stop timer T3511.\n\nDuring initial registration the UE handles the 5GS mobile identity IE in the following order:\n\nif:\n\nthe UE:\n\nwas previously registered in S1 mode before entering"
+							},
+							{
+								"spec_id": "24.501",
+								"version": null,
+								"clause_id": "5.5.1.2.2",
+								"clause_title": "Initial registration initiation",
+								"chunk_type": null,
+								"excerpt": "the UE shall include in the REGISTRATION REQUEST message the MS determined PLMN with disaster condition IE indicating the MS determined PLMN with disaster condition.\n\nNOTE 12:  If the UE initiates the registration procedure for disaster roaming services, and the MS determined PLMN with disaster condition cannot be determined when an NG-RAN cell of the PLMN broadcasts the disaster related indication as specified in 3GPP TS 23.122 [5], the UE does not include in the REGISTRATION REQUEST message the MS determined PLMN with disaster condition IE but includes the Additional GUTI IE or the 5GS mobil"
+							},
+							{
+								"spec_id": "24.501",
+								"version": null,
+								"clause_id": "5.5.1.2.2",
+								"clause_title": "Initial registration initiation",
+								"chunk_type": null,
+								"excerpt": "If the UE initiates an initial registration for emergency services or needs to prolong the established NAS signalling connection after the completion of the initial registration procedure (e.g. due to uplink signalling pending), the UE shall set the Follow-on request indicator to \"Follow-on request pending\".\n\nNOTE 10:  The UE does not have to set the Follow-on request indicator to 1, even if the UE has to request resources for V2X communication over PC5 reference point, 5G ProSe direct discovery over PC5 or 5G ProSe direct communication over PC5.\n\nIf the UE supports S1 mode and the 5GS registr"
+							},
+							{
+								"spec_id": "24.501",
+								"version": null,
+								"clause_id": "5.5.1.2.2",
+								"clause_title": "Initial registration initiation",
+								"chunk_type": null,
+								"excerpt": "if a SUCI other than an onboarding SUCI is available, and the UE is not initiating the initial registration for onboarding services in SNPN, the UE shall include the SUCI other than an onboarding SUCI in the 5GS mobile identity IE;\n\nif the UE does not hold a valid 5G-GUTI or SUCI other than an onboarding SUCI, and is initiating the initial registration for emergency services, the PEI shall be included in the 5GS mobile identity IE; and\n\nif the UE is initiating the initial registration for onboarding services in SNPN, an onboarding SUCI shall be included in the 5GS mobile identity IE.\n\nNOTE 2: "
+							}
+						],
+						"questions_left": null
+					}
+				}
+			}
+		]
+	}
+}
